@@ -147,6 +147,8 @@ __arm_new("za") __arm_locally_streaming void bli_sgemm_m4sme_asm_8x12
        const cntx_t*    cntx
      ) 
 {
+	double tic, toc;
+	tic = bli_clock();
 	float * a_ = (float*)a;
 	float * b_ = (float*)b;
 	float * c_ = (float*)c;
@@ -296,6 +298,8 @@ __arm_new("za") __arm_locally_streaming void bli_sgemm_m4sme_asm_8x12
 
         }
 #endif
+	toc = bli_clock();
+	//printf("Microkernel in %.16f seconds\n", toc - tic);
 	return;
 
      //bli_sgemm_m4sme_asm_8x12_impl(m,n,k,alpha, a, b, beta, c, rs_c0, cs_c0, data, cntx);

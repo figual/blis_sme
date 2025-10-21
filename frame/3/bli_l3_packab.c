@@ -45,6 +45,7 @@ void bli_l3_packa
              thrinfo_t* thread_par
      )
 {
+	double tic, toc;
 	obj_t a_local, a_pack;
 
 	bli_obj_alias_to( a, &a_local );
@@ -55,6 +56,7 @@ void bli_l3_packa
 	}
 
 	// Pack matrix A according to the control tree node.
+	tic = bli_clock();
 	bli_packm_int
 	(
 	  &a_local,
@@ -63,6 +65,8 @@ void bli_l3_packa
 	  cntl,
 	  thread_par
 	);
+	toc = bli_clock();
+	//printf("Packed A in %f seconds\n", toc - tic);
 
 	// Proceed with execution using packed matrix A.
 	bli_l3_int
@@ -89,6 +93,7 @@ void bli_l3_packb
      )
 {
 	obj_t bt_local, bt_pack;
+	double tic, toc;
 
 	// We always pass B^T to bli_l3_packm.
 	bli_obj_alias_to( b, &bt_local );
@@ -102,6 +107,7 @@ void bli_l3_packb
 	}
 
 	// Pack matrix B according to the control tree node.
+	tic = bli_clock();
 	bli_packm_int
 	(
 	  &bt_local,
@@ -110,6 +116,8 @@ void bli_l3_packb
 	  cntl,
 	  thread_par
 	);
+	toc = bli_clock();
+	//printf("Packed B in %f seconds\n", toc - tic);
 
 	// Transpose packed object back to B.
 	bli_obj_induce_trans( &bt_pack );

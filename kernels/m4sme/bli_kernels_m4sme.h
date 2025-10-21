@@ -32,9 +32,10 @@
 
 */
 
-PACKM_KER_PROT( float,    s, packm_m4sme_int_8x12 )
+PACKM_KER_PROT( float,    s, packm_m4sme_int_32x32 )
 PACKM_KER_PROT( double,   d, packm_m4sme_int_6x8 )
 
+#if 0
 __arm_new("za") __arm_locally_streaming void bli_sgemm_m4sme_asm_8x12
      (
              dim_t      m,
@@ -48,8 +49,9 @@ __arm_new("za") __arm_locally_streaming void bli_sgemm_m4sme_asm_8x12
        const auxinfo_t* data,
        const cntx_t*    cntx
      ) ;
+#endif
 
-//GEMM_UKR_PROT( float,    s, gemm_m4sme_asm_8x12 )
+GEMM_UKR_PROT( float,    s, gemm_m4sme_asm_8x12 )
 GEMM_UKR_PROT( double,   d, gemm_m4sme_asm_6x8 )
 GEMM_UKR_PROT( float,    s, gemm_m4sme_asm_12x8r )
 GEMM_UKR_PROT( double,   d, gemm_m4sme_asm_8x6r )
